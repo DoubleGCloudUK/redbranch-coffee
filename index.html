@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redbranch Coffee</title>
-<meta name="claude:search" content="A website for Redbranch Coffee, a small-batch coffee roaster, with an illustrated cherry-red poster hero, a shop of single-origin beans, a roasting story told as steps, a brew ratio calculator and a subscription builder. Bold red, sun yellow and white with chunky display type. Also known as a coffee brand landing page, roastery site or coffee shop homepage.">
+<meta name="claude:search" content="A website for Redbranch Coffee, a small-batch coffee roaster, with an illustrated cherry-red poster hero, a shop of single-origin beans with a working bag and checkout page (grind choice, delivery details and options, order summary, confirmation), a roasting story told as steps, a brew ratio calculator and a subscription builder. Bold red, sun yellow and white with chunky display type. Also known as a coffee brand landing page, roastery site or coffee shop homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
@@ -99,7 +99,7 @@ nav a:hover{background:rgba(255,255,255,.14)}
 .methods button small{font-weight:400;color:var(--soft);font-size:13px}
 .methods button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
 .methods button[aria-pressed=true] small{color:#ffd9d2}
-label{font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.calc label{font-weight:700;display:flex;justify-content:space-between;gap:10px}
 input[type=range]{width:100%;accent-color:var(--red);height:44px}
 .out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .out div{background:var(--bg);border-radius:16px;padding:14px}
@@ -141,6 +141,62 @@ footer .fine{grid-column:1/-1;border-top:1px solid #4a2229;padding-top:18px;font
 .news input{flex:1 1 180px;min-height:48px;border-radius:999px;border:0;padding:0 18px;font:16px Figtree,sans-serif}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
 
+/* checkout */
+[hidden]{display:none!important}
+.cohead{background:var(--red);color:#fff;padding-block:clamp(24px,4vw,48px)}
+.cohead .wrap{display:grid;gap:12px}
+.back{color:#ffe9e4;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;width:max-content}
+.back:hover{text-decoration:underline}
+.co{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.coL{display:grid;gap:20px}
+.panel{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;gap:16px;box-shadow:0 1px 0 var(--line)}
+.ph{font-size:22px}
+.line{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding-top:14px;border-top:1px solid var(--line)}
+.line:first-child{border-top:0;padding-top:0}
+.thumb{border-radius:14px;padding:6px;display:grid;place-items:center}
+.thumb svg{width:100%;height:auto}
+.line h3{font-size:17px}
+.line .meta{color:var(--soft);font-size:15px;margin:2px 0 8px}
+.lr{display:grid;gap:4px;justify-items:end}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px}
+.qty span{min-width:24px;text-align:center;font-weight:700}
+.qty button{width:40px;height:40px;border:0;background:transparent;color:var(--ink);font-size:20px;border-radius:999px}
+.rm{border:0;background:transparent;color:var(--soft);text-decoration:underline;min-height:36px;font-size:14px}
+select,.field input{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:16px Figtree,sans-serif;width:100%}
+.line select{min-height:40px;max-width:240px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700}
+.err{display:none;color:light-dark(#b3001b,#ff8a95);font-size:14px;font-weight:600}
+.field.bad input{border-color:light-dark(#b3001b,#ff8a95)}
+.field.bad .err{display:block}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row3{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend{font-weight:700;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer;min-height:56px}
+.opt:has(input:checked){border-color:var(--red)}
+.opt input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.opt span:nth-of-type(1){flex:1}
+.opt b{display:block}
+.opt span{color:var(--soft);font-size:15px}.opt b,.opt span:last-child{color:var(--ink);font-weight:700}
+.pay{display:flex;gap:16px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:16px}
+.pay svg{flex:none}
+.pay p+p{margin-top:6px;color:var(--soft);font-size:15px}
+.sum{position:sticky;top:84px}
+.sr{display:flex;justify-content:space-between;gap:12px;font-size:15.5px}
+.sr span:first-child{color:var(--soft)}
+.grand{display:flex;justify-content:space-between;align-items:end;border-top:2px solid var(--line);padding-top:14px}
+.grand strong{font-family:Unbounded,sans-serif;font-size:30px}
+.free{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.free .track{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.free .track i{display:block;height:100%;background:var(--sun)}
+.small{font-size:14px;color:var(--soft)}
+.empty,.done{display:grid;justify-items:center;text-align:center;gap:16px;padding-block:24px;max-width:560px;margin:0 auto}
+.empty p,.done p{color:var(--soft)}
+.done svg,.empty svg{width:180px;height:auto}
+@media(max-width:860px){.co{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:560px){.row2,.row3{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:60px minmax(0,1fr)}.lr{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}}
+
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#2a0c12;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:20;max-width:calc(100vw - 32px)}
 .toast.on{transform:translate(-50%,0)}
 @keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-26px);opacity:0}}
@@ -164,6 +220,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid #4a2229;padding-top:18px;font
   </div>
 </header>
 
+<main id="home">
 <section class="band hero" id="top">
   <div class="wrap">
     <div class="copy">
@@ -359,6 +416,74 @@ footer .fine{grid-column:1/-1;border-top:1px solid #4a2229;padding-top:18px;font
     <div class="cafes" id="cafeList"></div>
   </div>
 </section>
+</main>
+
+<section id="checkout" hidden>
+  <div class="band cohead">
+    <div class="wrap"><a class="back" href="#shop">← Keep shopping</a><h1>Checkout</h1></div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="empty" id="coEmpty" hidden>
+        <svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="138" rx="80" ry="10" fill="#a3172b" opacity=".15"/><path d="M45 40 L155 40 L163 135 L37 135 Z" fill="#d6a46c"/><path d="M130 40 L155 40 L163 135 L138 135 Z" fill="#a8723f" opacity=".6"/><path d="M45 40 L155 40 L152 22 L48 22 Z" fill="#e8c393"/><path d="M75 80 C85 92 115 92 125 80" stroke="#7a4a24" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        <h2>Your bag is empty</h2>
+        <p>Pick a coffee from this week's beans and it'll show up here.</p>
+        <a class="btn red" href="#shop">Browse beans</a>
+      </div>
+
+      <form class="co" id="coMain" novalidate>
+        <div class="coL">
+          <div class="panel">
+            <h2 class="ph">Your bag</h2>
+            <div id="coLines" style="display:grid;gap:14px"></div>
+          </div>
+          <div class="panel">
+            <h2 class="ph">Delivery</h2>
+            <div class="row2">
+              <div class="field"><label for="coName">Full name</label><input id="coName" autocomplete="name" required><span class="err">Enter your name</span></div>
+              <div class="field"><label for="coEmail">Email</label><input id="coEmail" type="email" autocomplete="email" required><span class="err">Enter a valid email address</span></div>
+            </div>
+            <div class="field"><label for="coAddr">Address</label><input id="coAddr" autocomplete="street-address" required><span class="err">Enter your street address</span></div>
+            <div class="row3">
+              <div class="field"><label for="coCity">Town or city</label><input id="coCity" autocomplete="address-level2" required><span class="err">Enter your town or city</span></div>
+              <div class="field"><label for="coPost">Postcode</label><input id="coPost" autocomplete="postal-code" required><span class="err">Enter your postcode</span></div>
+              <div class="field"><label for="coCountry">Country</label><select id="coCountry" autocomplete="country-name"><option>United Kingdom</option><option>Ireland</option><option>United States</option><option>Canada</option><option>Australia</option></select></div>
+            </div>
+            <fieldset>
+              <legend>Delivery speed</legend>
+              <label class="opt"><input type="radio" name="ship" id="shStd" value="standard" checked><span><b>Standard</b>3 to 5 working days</span><span id="shStdP">$5.00</span></label>
+              <label class="opt"><input type="radio" name="ship" id="shExp" value="express"><span><b>Express</b>Next working day</span><span>$12.00</span></label>
+            </fieldset>
+          </div>
+          <div class="panel">
+            <h2 class="ph">Payment</h2>
+            <div class="pay">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="24" rx="4" fill="#a3172b"/><rect x="4" y="15" width="36" height="5" fill="#2a0c12"/><rect x="9" y="25" width="12" height="4" rx="2" fill="#ffc23d"/></svg>
+              <div>
+                <p><strong>Online payment isn't connected yet.</strong></p>
+                <p>Placing an order here confirms it on this page only: no card details are asked for and nothing is charged. Connecting a payment provider such as Stripe adds a secure card step here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="panel sum">
+          <h2 class="ph">Order summary</h2>
+          <div id="coSum" style="display:grid;gap:10px"></div>
+          <button class="btn red" type="submit" id="placeBtn">Place order</button>
+          <p class="small">Prices include tax. Coffee is roasted on the next Monday or Thursday and shipped within 48 hours.</p>
+        </aside>
+      </form>
+
+      <div class="done" id="coDone" hidden>
+        <svg viewBox="0 0 200 160" aria-hidden="true"><ellipse cx="100" cy="148" rx="80" ry="9" fill="#a3172b" opacity=".15"/><ellipse cx="100" cy="138" rx="78" ry="14" fill="#f1dcd6"/><path d="M40 70 L160 70 C158 115 140 138 100 140 C60 138 42 115 40 70Z" fill="#fff" stroke="#f1dcd6" stroke-width="2"/><path d="M158 82 C185 82 185 115 152 116" stroke="#f1dcd6" stroke-width="10" fill="none"/><path d="M40 80 L160 80" stroke="#a3172b" stroke-width="9"/><circle cx="100" cy="34" r="24" fill="#ffc23d"/><path d="M89 34 L97 42 L112 26" stroke="#2a0c12" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2 id="doneTitle">Your order is in</h2>
+        <p id="doneText"></p>
+        <p class="small">This is a demo shop, so no payment was taken and no confirmation email was sent.</p>
+        <a class="btn red" href="#shop">Back to the shop</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer class="band">
   <div class="wrap">
@@ -394,6 +519,7 @@ const coffees=[
 const bagSvg=(c)=>`<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="144" rx="50" ry="6" fill="#000" opacity=".15"/><path d="M18 22 L102 22 L108 140 L12 140 Z" fill="#d6a46c"/><path d="M84 22 L102 22 L108 140 L88 140 Z" fill="#a8723f" opacity=".6"/><path d="M18 22 L102 22 L100 8 L20 8 Z" fill="#e8c393"/><rect x="28" y="52" width="64" height="70" rx="6" fill="#fff8f3"/><rect x="28" y="52" width="64" height="22" rx="6" fill="${c}"/><rect x="28" y="66" width="64" height="8" fill="${c}"/><rect x="38" y="86" width="44" height="5" rx="2" fill="#2a0c12" opacity=".7"/><rect x="44" y="98" width="32" height="4" rx="2" fill="#2a0c12" opacity=".35"/><circle cx="60" cy="112" r="4" fill="${c}"/></svg>`;
 
 let bag=store.get('bag',{});
+bag=Object.fromEntries(Object.entries(bag).map(([k,v])=>[k.includes('|')?k:k+'|whole',v]));
 const count=()=>Object.values(bag).reduce((a,b)=>a+b,0);
 const showCount=()=>{$('bagCount').textContent=count()};
 let tt;
@@ -416,8 +542,9 @@ const renderGrid=()=>{
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('button[data-id]');if(!b)return;
   const c=coffees.find(x=>x.id===b.dataset.id);
-  bag[c.id]=(bag[c.id]||0)+1;store.set('bag',bag);showCount();
-  toast(`${c.name} added to your bag`);
+  const k=c.id+'|whole';
+  bag[k]=(bag[k]||0)+1;store.set('bag',bag);showCount();
+  toast(`${c.name} added. Tap Bag to check out`);
 });
 document.querySelector('.filters').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -425,12 +552,7 @@ document.querySelector('.filters').addEventListener('click',e=>{
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   renderGrid();
 });
-$('bagBtn').addEventListener('click',()=>{
-  const n=count();
-  if(!n){toast('Your bag is empty');return}
-  const total=Object.entries(bag).reduce((s,[id,q])=>s+q*coffees.find(c=>c.id===id).price,0);
-  toast(`${n} bag${n>1?'s':''} · $${total} · checkout is off in this demo`);
-});
+$('bagBtn').addEventListener('click',()=>{location.hash='checkout'});
 
 /* brew calculator */
 const methods=[
@@ -485,7 +607,76 @@ const cafes=[
 ];
 $('cafeList').innerHTML=cafes.map(c=>`<div class="cafe"><h3>${c.name}</h3><p>${c.addr}</p><p>${c.note}</p><div class="hours">${c.hours.map(h=>`<span style="font-weight:700">${h[0]}</span><span>${h[1]}</span>`).join('')}</div></div>`).join('');
 
-renderGrid();showCount();renderMethods();calc();renderSub();
+/* checkout */
+const grinds={whole:'Whole bean',filter:'Ground for filter',press:'Ground for French press',espresso:'Ground for espresso'};
+const fmt=n=>'$'+n.toFixed(2);
+const FREE=40;
+let ship='standard';
+const lines=()=>Object.entries(bag).map(([k,q])=>{const [id,g]=k.split('|');return{k,q,g:grinds[g]?g:'whole',c:coffees.find(c=>c.id===id)}}).filter(l=>l.c&&l.q>0);
+const totals=()=>{const sub=lines().reduce((s,l)=>s+l.q*l.c.price,0);const sh=ship==='express'?12:(sub>=FREE?0:5);return{sub,sh,tot:sub+sh}};
+const saveBag=()=>{store.set('bag',bag);showCount()};
+const renderCheckout=()=>{
+  const ls=lines();
+  $('coEmpty').hidden=ls.length>0;$('coMain').hidden=!ls.length;
+  if(!ls.length)return;
+  $('coLines').innerHTML=ls.map(l=>{const sid=l.k.replace('|','-');return`
+    <div class="line">
+      <div class="thumb" style="background:${l.c.g}">${bagSvg(l.c.c)}</div>
+      <div><h3>${l.c.name}</h3><p class="meta">${l.c.origin} · 250 g · $${l.c.price}</p>
+        <select id="g-${sid}" data-k="${l.k}" aria-label="Grind for ${l.c.name}">${Object.entries(grinds).map(([v,t])=>`<option value="${v}"${v===l.g?' selected':''}>${t}</option>`).join('')}</select></div>
+      <div class="lr"><div class="qty"><button type="button" id="dn-${sid}" data-k="${l.k}" data-d="-1" aria-label="One fewer ${l.c.name}">−</button><span>${l.q}</span><button type="button" id="up-${sid}" data-k="${l.k}" data-d="1" aria-label="One more ${l.c.name}">+</button></div>
+        <button type="button" class="rm" id="rm-${sid}" data-k="${l.k}" data-d="x">Remove</button></div>
+    </div>`}).join('');
+  const t=totals();
+  $('shStdP').textContent=t.sub>=FREE?'Free':'$5.00';
+  const left=FREE-t.sub;
+  $('coSum').innerHTML=ls.map(l=>`<div class="sr"><span>${l.q} × ${l.c.name}</span><span>${fmt(l.q*l.c.price)}</span></div>`).join('')+
+    `<div class="sr" style="border-top:1px solid var(--line);padding-top:10px"><span>Subtotal</span><span>${fmt(t.sub)}</span></div>
+     <div class="sr"><span>Delivery (${ship})</span><span>${t.sh?fmt(t.sh):'Free'}</span></div>`+
+    (ship==='standard'&&left>0?`<div class="free"><span>Add ${fmt(left)} more for free standard delivery</span><div class="track"><i style="width:${t.sub/FREE*100}%"></i></div></div>`:'')+
+    `<div class="grand"><span>Total</span><strong>${fmt(t.tot)}</strong></div>`;
+};
+$('coLines').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  const k=b.dataset.k,d=b.dataset.d;
+  if(d==='x'||(bag[k]||0)+(+d)<=0)delete bag[k];else bag[k]=(bag[k]||0)+(+d);
+  saveBag();renderCheckout();
+  const again=document.getElementById(b.id);if(again)again.focus();
+});
+$('coLines').addEventListener('change',e=>{
+  const s=e.target.closest('select[data-k]');if(!s)return;
+  const old=s.dataset.k,nk=old.split('|')[0]+'|'+s.value;
+  if(nk===old)return;
+  bag[nk]=(bag[nk]||0)+bag[old];delete bag[old];
+  saveBag();renderCheckout();
+});
+document.querySelectorAll('input[name=ship]').forEach(r=>r.addEventListener('change',()=>{ship=r.value;renderCheckout()}));
+const fields=['coName','coEmail','coAddr','coCity','coPost'];
+const check=id=>{const el=$(id),ok=el.value.trim()!==''&&el.checkValidity();el.closest('.field').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',!ok);return ok};
+fields.forEach(id=>$(id).addEventListener('blur',()=>{if($(id).value)check(id)}));
+const nextRoast=()=>{const d=new Date();d.setDate(d.getDate()+1);while(d.getDay()!==1&&d.getDay()!==4)d.setDate(d.getDate()+1);return d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})};
+$('coMain').addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=fields.filter(id=>!check(id));
+  if(bad.length){$(bad[0]).focus();return}
+  const t=totals(),n=lines().reduce((s,l)=>s+l.q,0);
+  const order='RB-'+Math.floor(10000+Math.random()*90000);
+  $('doneTitle').textContent=`Thanks, ${$('coName').value.trim().split(' ')[0]}. Order ${order} is in`;
+  $('doneText').textContent=`${n} bag${n>1?'s':''}, ${fmt(t.tot)} total, ${ship} delivery to ${$('coCity').value.trim()}. We'll roast it on ${nextRoast()} and ship it within 48 hours.`;
+  bag={};saveBag();
+  $('coMain').reset();ship='standard';
+  $('coMain').hidden=true;$('coEmpty').hidden=true;$('coDone').hidden=false;
+  scrollTo(0,0);
+});
+const route=()=>{
+  const co=location.hash==='#checkout';
+  $('home').hidden=co;$('checkout').hidden=!co;
+  if(co){$('coDone').hidden=true;renderCheckout();scrollTo(0,0)}
+  else if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+};
+addEventListener('hashchange',route);
+
+renderGrid();showCount();renderMethods();calc();renderSub();route();
 }
 </script>
 </body>
