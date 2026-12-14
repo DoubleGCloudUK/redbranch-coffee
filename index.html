@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redbranch Coffee</title>
+<meta name="claude:search" content="A website for Redbranch Coffee, a small-batch coffee roaster, with an illustrated cherry-red poster hero, a shop of single-origin beans, a roasting story told as steps, a brew ratio calculator and a subscription builder. Bold red, sun yellow and white with chunky display type. Also known as a coffee brand landing page, roastery site or coffee shop homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f3,#1a0a0d);--ink:light-dark(#2a0c12,#fbeee8);--soft:light-dark(#6b3a40,#d9b8b4);
+--card:light-dark(#ffffff,#2a1217);--line:light-dark(#f0d8cf,#4a2229);
+--red:#a3172b;--deep:light-dark(#7a0f20,#4f0915);--sun:#ffc23d;--leaf:#2f6b3a;--kraft:#c9965f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Black",sans-serif;line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;font-size:16px}
+.btn.sun{background:var(--sun);color:#2a0c12}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.red{background:var(--red);color:#fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--red);color:#fff;padding:0 max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.14)}
+.bag{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:var(--red);border:0;font-weight:700}
+.bag b{background:var(--red);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+@media(max-width:760px){nav{display:none}.bag{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--red);color:#fff;padding-top:clamp(24px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero .copy{padding-bottom:clamp(32px,6vw,88px);display:grid;gap:22px;align-self:center}
+.hero .copy p{font-size:clamp(17px,1.6vw,20px);max-width:34ch;color:#ffe9e4}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:#ffd9d2}
+.hero .facts strong{display:block;font-family:Unbounded,sans-serif;font-size:22px;color:var(--sun)}
+.hero svg{display:block;width:100%;height:auto}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}.hero svg{max-width:520px;margin:0 auto}}
+
+/* shop */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.head p{max-width:52ch;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.item{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
+.item .art{height:180px;display:grid;place-items:center}
+.item .art svg{height:150px;width:auto}
+.item .body{padding:20px;display:grid;gap:12px;flex:1;align-content:start}
+.item .meta{color:var(--soft);font-size:15px}
+.notes{display:flex;flex-wrap:wrap;gap:6px}
+.notes span{background:var(--bg);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.roast{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.roast .track{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.roast .track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c9965f,#5a2a14)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px 20px}
+.buy strong{font-family:Unbounded,sans-serif;font-size:20px}
+.sample{margin-top:18px;font-size:14px;color:var(--soft)}
+
+/* process */
+.process{background:var(--sun);color:#2a0c12}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px;counter-reset:s}
+.step{display:grid;gap:10px;align-content:start}
+.step svg{width:100%;height:auto;background:#ffd56f;border-radius:20px}
+.step p{font-size:16px}
+.days{display:flex;height:14px;border-radius:9px;overflow:hidden;margin-top:36px}
+.days i{display:block}
+.dayl{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:15px}
+.dayl span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* brew */
+.brew .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.brew .intro{display:grid;gap:16px}
+.brew .intro p{color:var(--soft);max-width:44ch}
+.calc{background:var(--card);border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;gap:22px;box-shadow:0 1px 0 var(--line)}
+.methods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.methods button{min-height:72px;border-radius:16px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;display:grid;place-items:center;gap:2px;padding:8px 4px;font-size:15px}
+.methods button small{font-weight:400;color:var(--soft);font-size:13px}
+.methods button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.methods button[aria-pressed=true] small{color:#ffd9d2}
+label{font-weight:700;display:flex;justify-content:space-between;gap:10px}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.out div{background:var(--bg);border-radius:16px;padding:14px}
+.out strong{display:block;font-family:Unbounded,sans-serif;font-size:clamp(22px,2.6vw,30px);color:light-dark(#a3172b,#ff8a95)}
+.out span{font-size:14px;color:var(--soft)}
+.tip{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:860px){.brew .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.methods{grid-template-columns:repeat(2,minmax(0,1fr))}.out{grid-template-columns:minmax(0,1fr)}}
+
+/* subscribe */
+.sub{background:var(--deep);color:#fff}
+.sub .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.sub .intro{display:grid;gap:16px}
+.sub .intro p{color:#ffd9d2;max-width:42ch}
+.form{display:grid;gap:18px;background:rgba(255,255,255,.08);border-radius:26px;padding:clamp(20px,3vw,32px)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 120px;min-height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:700}
+.seg button[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.total{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.2);padding-top:18px}
+.total strong{font-family:Unbounded,sans-serif;font-size:clamp(28px,3.4vw,40px);color:var(--sun)}
+.total s{color:#ffbdb5;margin-left:8px}
+.msg{font-size:15px;color:#ffe9e4;min-height:1.5em}
+@media(max-width:860px){.sub .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* cafes */
+.cafes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cafe{border-top:4px solid var(--red);padding-top:16px;display:grid;gap:8px}
+.cafe p{color:var(--soft)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:15px}
+@media(max-width:760px){.cafes{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#2a0c12;color:#f6dcd6}
+footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .fine{grid-column:1/-1;border-top:1px solid #4a2229;padding-top:18px;font-size:14px;color:#c9a5a0}
+.news{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.news input{flex:1 1 180px;min-height:48px;border-radius:999px;border:0;padding:0 18px;font:16px Figtree,sans-serif}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:#2a0c12;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:20;max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0)}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.9}100%{transform:translateY(-26px);opacity:0}}
+.steam path{animation:rise 3.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.6}.toast{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 24 C10 16 14 10 24 5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="10" cy="20" r="5" fill="#fff"/><circle cx="18" cy="13" r="4" fill="var(--sun)"/></svg>
+      Redbranch
+    </a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop beans</a><a href="#process">How we roast</a><a href="#brew">Brew guide</a><a href="#subscribe">Subscribe</a><a href="#cafes">Cafés</a>
+    </nav>
+    <button class="bag" id="bagBtn" aria-label="Your bag">Bag <b id="bagCount">0</b></button>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Coffee that still tastes like the cherry it came from</h1>
+      <p>We buy whole lots from six farms we visit every harvest, roast them light-to-medium in small batches, and ship within two days of the roaster.</p>
+      <div class="cta"><a class="btn sun" href="#shop">Shop this week's beans</a><a class="btn ghost" href="#subscribe">Start a subscription</a></div>
+      <div class="facts"><span><strong>6</strong>partner farms</span><span><strong>12 kg</strong>per batch</span><span><strong>48 h</strong>roast to door</span></div>
+    </div>
+    <svg viewBox="0 0 600 540" role="img" aria-label="Illustration: a kraft coffee bag labelled Redbranch, a steaming red cup, and a branch of ripe coffee cherries under a yellow sun">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c22036"/><stop offset="1" stop-color="#a3172b"/></linearGradient>
+        <linearGradient id="kraft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ddb07a"/><stop offset="1" stop-color="#c08850"/></linearGradient>
+        <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1dcd6"/></linearGradient>
+        <radialGradient id="cherry" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#7c0b1b"/></radialGradient>
+        <clipPath id="bagclip"><path d="M150 150 L330 150 L345 500 L135 500 Z"/></clipPath>
+      </defs>
+      <!-- far hills -->
+      <path d="M0 360 C120 300 220 330 320 300 C430 268 520 300 600 280 L600 540 L0 540 Z" fill="#b62a3c"/>
+      <path d="M0 420 C140 380 260 410 380 380 C480 356 540 380 600 370 L600 540 L0 540 Z" fill="#8e1426"/>
+      <!-- sun -->
+      <circle cx="455" cy="130" r="88" fill="#ffc23d"/>
+      <circle cx="455" cy="130" r="112" fill="none" stroke="#ffc23d" stroke-opacity=".35" stroke-width="10"/>
+      <!-- branch -->
+      <path d="M600 40 C520 80 470 150 420 210 C385 252 360 270 330 290" stroke="#4a2414" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M520 86 C560 60 590 70 600 92 C570 110 540 108 520 86 Z" fill="#2f6b3a"/>
+      <path d="M520 86 C560 60 590 70 600 92" stroke="#4f9a5a" stroke-width="3" fill="none"/>
+      <path d="M470 150 C470 100 500 82 525 88 C522 125 500 148 470 150 Z" fill="#3c7d47"/>
+      <path d="M470 150 C490 120 505 100 525 88" stroke="#235230" stroke-width="2.5" fill="none"/>
+      <path d="M410 222 C440 200 480 205 492 232 C460 248 428 246 410 222 Z" fill="#2f6b3a"/>
+      <path d="M410 222 C440 220 470 225 492 232" stroke="#4f9a5a" stroke-width="2.5" fill="none"/>
+      <g>
+        <circle cx="440" cy="186" r="17" fill="url(#cherry)"/><circle cx="460" cy="168" r="15" fill="url(#cherry)"/><circle cx="421" cy="168" r="14" fill="url(#cherry)"/>
+        <circle cx="372" cy="258" r="15" fill="url(#cherry)"/><circle cx="392" cy="244" r="13" fill="#ffc23d"/><circle cx="356" cy="240" r="12" fill="url(#cherry)"/>
+        <circle cx="434" cy="180" r="4" fill="#fff" opacity=".55"/><circle cx="366" cy="252" r="3.5" fill="#fff" opacity=".55"/>
+      </g>
+      <!-- bag shadow -->
+      <ellipse cx="250" cy="505" rx="140" ry="16" fill="#5c0814" opacity=".55"/>
+      <!-- bag -->
+      <path d="M150 150 L330 150 L345 500 L135 500 Z" fill="url(#kraft)"/>
+      <g clip-path="url(#bagclip)"><path d="M290 150 L345 150 L360 500 L300 500 Z" fill="#a8723f" opacity=".55"/></g>
+      <path d="M150 150 L330 150 L325 122 L155 122 Z" fill="#e8c393"/>
+      <path d="M150 150 L330 150" stroke="#8a5a2c" stroke-width="2"/>
+      <path d="M160 132 L320 132" stroke="#a8723f" stroke-width="3" stroke-dasharray="6 5"/>
+      <!-- label -->
+      <rect x="168" y="230" width="150" height="190" rx="10" fill="#fff8f3"/>
+      <rect x="168" y="230" width="150" height="52" rx="10" fill="#a3172b"/>
+      <rect x="168" y="262" width="150" height="20" fill="#a3172b"/>
+      <text x="243" y="263" text-anchor="middle" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" font-size="18" fill="#fff">Redbranch</text>
+      <text x="243" y="315" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="17" fill="#2a0c12">Huila</text>
+      <text x="243" y="336" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" fill="#6b3a40">Colombia · washed</text>
+      <path d="M190 356 L296 356" stroke="#f0d8cf" stroke-width="2"/>
+      <text x="243" y="380" text-anchor="middle" font-family="Figtree,sans-serif" font-size="13" fill="#6b3a40">red plum · cacao</text>
+      <text x="243" y="404" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="600" font-size="12" fill="#a3172b">250 g</text>
+      <!-- cup shadow -->
+      <ellipse cx="430" cy="510" rx="118" ry="14" fill="#5c0814" opacity=".6"/>
+      <!-- saucer -->
+      <ellipse cx="430" cy="490" rx="112" ry="22" fill="#f1dcd6"/>
+      <ellipse cx="430" cy="484" rx="112" ry="20" fill="#fff"/>
+      <ellipse cx="430" cy="484" rx="62" ry="10" fill="#e6c9c2"/>
+      <!-- cup -->
+      <path d="M520 400 C560 400 566 450 520 460" stroke="#f1dcd6" stroke-width="15" fill="none"/>
+      <path d="M350 380 L512 380 C510 440 490 478 431 482 C372 478 352 440 350 380 Z" fill="url(#cup)"/>
+      <path d="M470 382 L512 380 C510 440 490 478 431 482 C470 470 484 430 470 382 Z" fill="#e6c9c2"/>
+      <path d="M350 392 L512 392" stroke="#a3172b" stroke-width="12"/>
+      <ellipse cx="431" cy="380" rx="81" ry="14" fill="#fff"/>
+      <ellipse cx="431" cy="381" rx="72" ry="10" fill="#4a2414"/>
+      <ellipse cx="415" cy="379" rx="26" ry="4" fill="#b07a4a" opacity=".7"/>
+      <g class="steam" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".85">
+        <path d="M405 350 C390 330 420 315 405 290"/>
+        <path d="M432 350 C447 328 417 312 432 280"/>
+        <path d="M459 350 C444 330 474 315 459 292"/>
+      </g>
+      <!-- loose beans -->
+      <g fill="#4a2414">
+        <ellipse cx="110" cy="505" rx="13" ry="9" transform="rotate(-25 110 505)"/>
+        <ellipse cx="80" cy="490" rx="12" ry="8" transform="rotate(20 80 490)"/>
+        <ellipse cx="560" cy="520" rx="12" ry="8" transform="rotate(-10 560 520)"/>
+      </g>
+      <g stroke="#8a5a2c" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M100 509 C108 502 114 506 121 499"/><path d="M71 488 C79 491 84 488 90 493"/><path d="M549 521 C556 517 563 523 571 519"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="shop">
+  <div class="wrap">
+    <div class="head">
+      <div style="display:grid;gap:12px"><h2>This week's beans</h2><p>Every coffee is roasted to order on Mondays and Thursdays. 250 g bags, whole bean or ground for your brewer.</p></div>
+      <div class="filters" role="group" aria-label="Filter by roast">
+        <button id="f-all" data-f="all" aria-pressed="true">All</button>
+        <button id="f-light" data-f="light" aria-pressed="false">Light</button>
+        <button id="f-medium" data-f="medium" aria-pressed="false">Medium</button>
+        <button id="f-espresso" data-f="espresso" aria-pressed="false">Espresso</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="sample">Sample shop content for this demo site: coffees, prices and farms are illustrative.</p>
+  </div>
+</section>
+
+<section class="band process" id="process">
+  <div class="wrap">
+    <h2>From cherry to cup in about five weeks</h2>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 200 130" aria-hidden="true"><path d="M20 110 C60 60 110 40 180 20" stroke="#4a2414" stroke-width="6" fill="none"/><path d="M80 70 C80 40 110 30 125 35 C120 60 105 72 80 70Z" fill="#2f6b3a"/><circle cx="70" cy="86" r="13" fill="#a3172b"/><circle cx="92" cy="78" r="11" fill="#c22036"/><circle cx="140" cy="44" r="12" fill="#a3172b"/><circle cx="66" cy="82" r="3" fill="#fff" opacity=".6"/></svg>
+        <h3>Picked ripe</h3>
+        <p>Farmers hand-pick only red cherries, passing each tree three or four times a harvest.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 130" aria-hidden="true"><rect x="20" y="70" width="160" height="40" rx="6" fill="#c9965f"/><rect x="20" y="70" width="160" height="8" fill="#a8723f"/><g fill="#7a4a24"><ellipse cx="50" cy="66" rx="8" ry="5"/><ellipse cx="72" cy="64" rx="8" ry="5"/><ellipse cx="95" cy="66" rx="8" ry="5"/><ellipse cx="118" cy="63" rx="8" ry="5"/><ellipse cx="140" cy="66" rx="8" ry="5"/></g><circle cx="160" cy="28" r="16" fill="#fff4cc"/></svg>
+        <h3>Washed and dried</h3>
+        <p>Fruit is removed, then the seeds rest on raised beds for two to three weeks.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 130" aria-hidden="true"><rect x="60" y="30" width="80" height="70" rx="36" fill="#2a0c12"/><circle cx="100" cy="65" r="24" fill="#4a2414"/><circle cx="100" cy="65" r="24" fill="none" stroke="#a3172b" stroke-width="5"/><rect x="85" y="8" width="30" height="24" rx="4" fill="#2a0c12"/><rect x="70" y="100" width="12" height="22" fill="#2a0c12"/><rect x="118" y="100" width="12" height="22" fill="#2a0c12"/><path d="M150 70 C175 70 180 100 190 100" stroke="#2a0c12" stroke-width="8" fill="none"/></svg>
+        <h3>Roasted in 12 kg batches</h3>
+        <p>Eleven to thirteen minutes on our drum roaster, logged and cupped the next morning.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 130" aria-hidden="true"><path d="M60 50 L140 50 C138 95 125 112 100 112 C75 112 62 95 60 50Z" fill="#fff"/><path d="M140 62 C165 62 165 92 138 92" stroke="#fff" stroke-width="8" fill="none"/><ellipse cx="100" cy="51" rx="38" ry="6" fill="#4a2414"/><path d="M60 58 L140 58" stroke="#a3172b" stroke-width="6"/><path d="M88 38 C80 28 96 20 88 10 M110 38 C118 28 102 20 110 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        <h3>Rested, then shipped</h3>
+        <p>Bags degas for a day and leave within 48 hours, so beans peak in your first week.</p>
+      </div>
+    </div>
+    <div class="days" aria-hidden="true">
+      <i style="flex:3;background:#a3172b"></i><i style="flex:18;background:#c9965f"></i><i style="flex:12;background:#2f6b3a"></i><i style="flex:1;background:#2a0c12"></i><i style="flex:2;background:#fff"></i>
+    </div>
+    <div class="dayl">
+      <span style="--c:#a3172b">Picking, 3 days</span><span style="--c:#c9965f">Drying, 18 days</span><span style="--c:#2f6b3a">Milling and shipping green, 12 days</span><span style="--c:#2a0c12">Roast, 1 day</span><span style="--c:#fff">To your door, 2 days</span>
+    </div>
+  </div>
+</section>
+
+<section class="band brew" id="brew">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Brew it the way we cup it</h2>
+      <p>Pick your brewer and how many cups you're making. We'll give you the dose, the water and the grind we use at the roastery.</p>
+      <p>A kitchen scale matters more than any grinder upgrade: weigh both coffee and water.</p>
+    </div>
+    <div class="calc">
+      <div class="methods" role="group" aria-label="Brew method" id="methods"></div>
+      <div style="display:grid;gap:4px">
+        <label for="cups"><span>Cups</span><span id="cupsOut">2 cups · 500 ml</span></label>
+        <input type="range" id="cups" min="1" max="8" value="2">
+      </div>
+      <div class="out">
+        <div><strong id="oCoffee">31 g</strong><span>coffee</span></div>
+        <div><strong id="oWater">500 ml</strong><span>water at 94 °C</span></div>
+        <div><strong id="oTime">3:30</strong><span id="oGrind">medium-fine grind</span></div>
+      </div>
+      <p class="tip" id="oTip"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band sub" id="subscribe">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Fresh beans on your schedule</h2>
+      <p>Choose a size and how often. Each delivery is the roaster's pick from the current menu, and you can skip, pause or cancel from your account at any time.</p>
+      <p>Subscribers save 15% and get first access to micro-lots.</p>
+    </div>
+    <form class="form" id="subForm">
+      <div style="display:grid;gap:8px"><span style="font-weight:700">Bag size</span>
+        <div class="seg" id="segSize">
+          <button type="button" id="s-250" data-v="250" aria-pressed="false">250 g</button>
+          <button type="button" id="s-500" data-v="500" aria-pressed="true">2 × 250 g</button>
+          <button type="button" id="s-1000" data-v="1000" aria-pressed="false">1 kg</button>
+        </div>
+      </div>
+      <div style="display:grid;gap:8px"><span style="font-weight:700">Every</span>
+        <div class="seg" id="segFreq">
+          <button type="button" id="q-1" data-v="1" aria-pressed="false">Week</button>
+          <button type="button" id="q-2" data-v="2" aria-pressed="true">2 weeks</button>
+          <button type="button" id="q-4" data-v="4" aria-pressed="false">Month</button>
+        </div>
+      </div>
+      <div class="total">
+        <div><span style="display:block;color:#ffd9d2;font-size:15px">Per delivery</span><strong id="subPrice">$30.60</strong><s id="subWas">$36.00</s></div>
+        <button class="btn sun" type="submit">Start subscription</button>
+      </div>
+      <p class="msg" id="subMsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="cafes">
+  <div class="wrap">
+    <div class="head"><h2>Drink it at the roastery</h2></div>
+    <div class="cafes" id="cafeList"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top" style="color:#fff">Redbranch Coffee</a>
+      <p style="margin-top:10px;max-width:36ch">One email a month: new arrivals, harvest notes from our farm visits, nothing else.</p>
+      <form class="news" id="news"><input id="newsEmail" type="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn sun" type="submit">Sign up</button></form>
+      <p class="msg" id="newsMsg" aria-live="polite" style="margin-top:8px"></p>
+    </div>
+    <div><h3>Shop</h3><ul><li><a href="#shop">Single origins</a></li><li><a href="#shop">Espresso</a></li><li><a href="#subscribe">Subscriptions</a></li><li><a href="#shop">Gift cards</a></li></ul></div>
+    <div><h3>Learn</h3><ul><li><a href="#process">Our farms</a></li><li><a href="#process">Roasting</a></li><li><a href="#brew">Brew guides</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="#cafes">Visit us</a></li><li><a href="#subscribe">Manage subscription</a></li><li><a href="#top">Shipping and returns</a></li></ul></div>
+    <p class="fine">© 2026 Redbranch Coffee Roasters. A demo brand: names, addresses and prices on this site are made up.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('rb-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('rb-'+k,JSON.stringify(v))}catch(e){}}};
+
+const coffees=[
+  {id:'huila',name:'Huila',origin:'Colombia',process:'Washed',notes:['red plum','cacao','brown sugar'],roast:2,type:'light',price:18,c:'#a3172b',g:'#ffe1e4'},
+  {id:'guji',name:'Guji Hambela',origin:'Ethiopia',process:'Natural',notes:['blueberry','jasmine','lime'],roast:1,type:'light',price:21,c:'#3a5fbf',g:'#e3eaff'},
+  {id:'chirinos',name:'Chirinos',origin:'Peru',process:'Washed',notes:['caramel','orange','almond'],roast:3,type:'medium',price:17,c:'#d97a1c',g:'#ffedd8'},
+  {id:'kirinyaga',name:'Kirinyaga',origin:'Kenya',process:'Washed',notes:['blackcurrant','grapefruit'],roast:2,type:'light',price:23,c:'#7b2d8e',g:'#f3e3f7'},
+  {id:'santa',name:'Santa Rosa',origin:'Guatemala',process:'Honey',notes:['milk chocolate','apricot'],roast:3,type:'medium',price:18,c:'#2f6b3a',g:'#e1f1e3'},
+  {id:'branch',name:'Redbranch House',origin:'Brazil & Colombia',process:'Blend',notes:['hazelnut','dark chocolate','cherry'],roast:4,type:'espresso',price:16,c:'#2a0c12',g:'#f3dfd8'}
+];
+
+const bagSvg=(c)=>`<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="144" rx="50" ry="6" fill="#000" opacity=".15"/><path d="M18 22 L102 22 L108 140 L12 140 Z" fill="#d6a46c"/><path d="M84 22 L102 22 L108 140 L88 140 Z" fill="#a8723f" opacity=".6"/><path d="M18 22 L102 22 L100 8 L20 8 Z" fill="#e8c393"/><rect x="28" y="52" width="64" height="70" rx="6" fill="#fff8f3"/><rect x="28" y="52" width="64" height="22" rx="6" fill="${c}"/><rect x="28" y="66" width="64" height="8" fill="${c}"/><rect x="38" y="86" width="44" height="5" rx="2" fill="#2a0c12" opacity=".7"/><rect x="44" y="98" width="32" height="4" rx="2" fill="#2a0c12" opacity=".35"/><circle cx="60" cy="112" r="4" fill="${c}"/></svg>`;
+
+let bag=store.get('bag',{});
+const count=()=>Object.values(bag).reduce((a,b)=>a+b,0);
+const showCount=()=>{$('bagCount').textContent=count()};
+let tt;
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)};
+
+const roastName=['','Light','Light-medium','Medium','Medium-dark'];
+let filter='all';
+const renderGrid=()=>{
+  $('grid').innerHTML=coffees.filter(c=>filter==='all'||c.type===filter).map(c=>`
+  <article class="item">
+    <div class="art" style="background:${c.g}">${bagSvg(c.c)}</div>
+    <div class="body">
+      <div><h3>${c.name}</h3><p class="meta">${c.origin} · ${c.process}</p></div>
+      <div class="notes">${c.notes.map(n=>`<span>${n}</span>`).join('')}</div>
+      <div class="roast"><span>${roastName[c.roast]} roast</span><div class="track"><i style="width:${c.roast*22}%"></i></div></div>
+    </div>
+    <div class="buy"><strong>$${c.price}</strong><button class="btn red" id="add-${c.id}" data-id="${c.id}">Add to bag</button></div>
+  </article>`).join('');
+};
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b)return;
+  const c=coffees.find(x=>x.id===b.dataset.id);
+  bag[c.id]=(bag[c.id]||0)+1;store.set('bag',bag);showCount();
+  toast(`${c.name} added to your bag`);
+});
+document.querySelector('.filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  filter=b.dataset.f;
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  renderGrid();
+});
+$('bagBtn').addEventListener('click',()=>{
+  const n=count();
+  if(!n){toast('Your bag is empty');return}
+  const total=Object.entries(bag).reduce((s,[id,q])=>s+q*coffees.find(c=>c.id===id).price,0);
+  toast(`${n} bag${n>1?'s':''} · $${total} · checkout is off in this demo`);
+});
+
+/* brew calculator */
+const methods=[
+  {id:'pour',name:'Pour-over',sub:'V60, Chemex',ratio:16,temp:94,grind:'medium-fine grind',time:'3:30',tip:'Bloom with twice the coffee\'s weight in water for 40 seconds, then pour in slow circles.'},
+  {id:'press',name:'French press',sub:'Plunger',ratio:15,temp:95,grind:'coarse grind',time:'4:00',tip:'Break the crust at 4 minutes, skim the foam, then wait 5 more minutes before plunging gently.'},
+  {id:'aero',name:'AeroPress',sub:'Inverted',ratio:14,temp:90,grind:'fine grind',time:'2:00',tip:'Stir three times after pouring, steep, then press slowly over 30 seconds.'},
+  {id:'cold',name:'Cold brew',sub:'Concentrate',ratio:8,temp:null,grind:'extra coarse',time:'16 h',tip:'Steep in the fridge, strain through a paper filter, and dilute 1:1 with water or milk.'}
+];
+let brew=store.get('brew',{m:'pour',cups:2});
+const renderMethods=()=>{$('methods').innerHTML=methods.map(m=>`<button id="m-${m.id}" data-m="${m.id}" aria-pressed="${m.id===brew.m}">${m.name}<small>${m.sub}</small></button>`).join('')};
+const calc=()=>{
+  const m=methods.find(x=>x.id===brew.m)||methods[0];
+  const ml=brew.cups*250;
+  $('cups').value=brew.cups;
+  $('cupsOut').textContent=`${brew.cups} cup${brew.cups>1?'s':''} · ${ml} ml`;
+  $('oCoffee').textContent=Math.round(ml/m.ratio)+' g';
+  $('oWater').textContent=ml+' ml';
+  $('oWater').nextElementSibling.textContent=m.temp?`water at ${m.temp} °C`:'cold, filtered water';
+  $('oTime').textContent=m.time;
+  $('oGrind').textContent=m.grind;
+  $('oTip').textContent=`Ratio 1:${m.ratio}. ${m.tip}`;
+  store.set('brew',brew);
+};
+$('methods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;brew.m=b.dataset.m;renderMethods();calc()});
+$('cups').addEventListener('input',e=>{brew.cups=+e.target.value;calc()});
+
+/* subscription */
+let sub=store.get('sub',{size:500,freq:2});
+const priceFor=g=>({250:18,500:36,1000:64})[g];
+const renderSub=()=>{
+  document.querySelectorAll('#segSize button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===sub.size));
+  document.querySelectorAll('#segFreq button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===sub.freq));
+  const full=priceFor(sub.size);
+  $('subPrice').textContent='$'+(full*.85).toFixed(2);
+  $('subWas').textContent='$'+full.toFixed(2);
+  store.set('sub',sub);
+};
+$('segSize').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sub.size=+b.dataset.v;renderSub()});
+$('segFreq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sub.freq=+b.dataset.v;renderSub()});
+$('subForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f={1:'every week',2:'every 2 weeks',4:'every month'}[sub.freq];
+  $('subMsg').textContent=`You picked ${sub.size>=1000?'1 kg':sub.size+' g'} ${f}. This is a demo site, so nothing was ordered or charged.`;
+});
+$('news').addEventListener('submit',e=>{e.preventDefault();$('newsMsg').textContent='Thanks. This is a demo, so no email was saved or sent.';e.target.reset()});
+
+/* cafés */
+const cafes=[
+  {name:'The Roastery',addr:'14 Mill Lane, Riverside',note:'Watch Monday and Thursday roasts through the glass. Free cuppings Saturdays at 10.',hours:[['Mon–Fri','7:00–17:00'],['Sat–Sun','8:00–16:00']]},
+  {name:'Station Bar',addr:'Platform 2, Central Station',note:'Espresso and batch brew for the commute, plus bags to take home.',hours:[['Mon–Fri','6:00–19:00'],['Sat','8:00–14:00']]},
+  {name:'Harbour Kiosk',addr:'North Pier, by the ferry',note:'A small window serving filter, cold brew and the house blend.',hours:[['Daily','8:00–15:00']]}
+];
+$('cafeList').innerHTML=cafes.map(c=>`<div class="cafe"><h3>${c.name}</h3><p>${c.addr}</p><p>${c.note}</p><div class="hours">${c.hours.map(h=>`<span style="font-weight:700">${h[0]}</span><span>${h[1]}</span>`).join('')}</div></div>`).join('');
+
+renderGrid();showCount();renderMethods();calc();renderSub();
+}
+</script>
+</body>
+</html>
